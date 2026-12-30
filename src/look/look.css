@@ -1,0 +1,38 @@
+body { font-size: var(--d-font); }
+#app { grid-template: var(--d-header) minmax(0,1fr) auto var(--d-footer) / var(--d-rail) var(--side, var(--d-side)) minmax(0,1fr); }
+#app.no-side { grid-template-columns: var(--d-rail) 0 minmax(0,1fr); }
+#app.wide-side { grid-template-columns: var(--d-rail) var(--side, 380px) minmax(0,1fr); }
+#home, .win { height: var(--d-header); }
+#rail button { width: var(--d-rail); height: calc(var(--d-rail) - 4px); }
+.view { padding: 0 var(--d-pad); }
+.head { height: calc(var(--d-header) + 4px); }
+h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9aa1ab; }
+.row { min-height: var(--d-row); gap: 8px; padding: 0 8px; border-radius: 6px; }
+.wide { height: var(--d-control); border-radius: 7px; }
+input, select { height: var(--d-control); border-radius: 7px; }
+.view .wide { margin-top: var(--d-pad); }
+label { margin-bottom: var(--d-pad); }
+.group { margin: calc(var(--d-pad) * 1.5) 6px 6px; }
+.card { padding: var(--d-pad) 6px; }
+.tools { gap: 2px; }
+
+.start { display: flex; flex-direction: column; gap: 6px; width: 320px; margin: 28px auto 0; }
+.start button { justify-content: flex-start; gap: 12px; height: 40px; padding: 0 14px; border-radius: 8px; background: #ffffff0a; font-size: 13px; }
+.start button:hover { background: #ffffff16; }
+.start span { flex: 1; text-align: left; }
+.start kbd { font: 11px inherit; opacity: .45; }
+#welcome #idle { display: block; width: 240px; height: 120px; margin: 0 auto; }
+@media (max-height: 640px) { #welcome #idle { display: none; } }
+#welcome .start img { width: 18px; height: 18px; margin: 0; }
+.crumbs { display: flex; flex: none; gap: 6px; padding: 4px 14px; font-size: 12px; color: #777e89; white-space: nowrap; overflow: hidden; }
+.crumbs span + span::before { content: "›"; margin-right: 6px; }
+.crumbs span:last-child { color: #e6e8eb; }
+#v-search > input, #v-git > input { flex: none; margin-top: 6px; }
+button.group { width: 100%; }
+section { position: relative; }
+.term-tools { position: absolute; top: 4px; right: 20px; display: flex; gap: 4px; z-index: 5; }
+.term-tools button { padding: 2px 10px; border-radius: 6px; background: #070707; font-size: 11px; opacity: .65; }
+.term-tools button:hover { opacity: 1; }
+.tree-filter { flex: none; margin-top: 6px; }
+.tab.pinned { box-shadow: inset 0 2px 0 #e6e8eb; }
+#r-git[data-badge]:not([data-badge=""])::after { content: attr(data-badge); position: absolute; right: 8px; bottom: 6px; min-width: 14px; padding: 0 3px; border-radius: 8px; background: #e6e8eb; color: #000000; font-size: 10px; line-height: 14px; }

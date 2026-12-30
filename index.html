@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Nocta IDE 0.1.0</title>
+<link rel="stylesheet" href="/src/splash.css">
+<canvas id="logo" width="1280" height="560" role="img" aria-label="Nocta"></canvas>
+<small>0.1.0</small>
+<canvas id="loader" width="320" height="200" hidden aria-hidden="true"></canvas>
+<div id="load" hidden>
+  <div class="line"><b id="load-title"></b><b id="load-percent"></b></div>
+  <div id="bar"><i></i></div>
+  <span id="load-detail"></span>
+</div>
+<nav hidden><button id="retry" title="Retry" aria-label="Retry"><img src="/icons/refresh.svg" alt=""></button><button id="skip" title="Skip" aria-label="Skip"><img src="/icons/goto.svg" alt=""></button></nav>
+<script type="module" src="/src/splash.ts"></script>

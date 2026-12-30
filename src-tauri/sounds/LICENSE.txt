@@ -1,0 +1,1 @@
+startup.wav: sting-warm-long from https://github.com/wyzowl/sfx-kit, licensed CC0 1.0 (public domain).

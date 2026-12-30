@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Nocta IDE 0.1.0</title>
+<link rel="stylesheet" href="/src/main.css">
+<body><div id="app">
+<header data-tauri-drag-region>
+  <button id="home" title="Start page"><img src="/logo-mark.svg" alt=""><canvas id="idle" width="480" height="240" aria-hidden="true"></canvas>Nocta<small>0.1.0</small></button>
+  <span data-tauri-drag-region></span>
+  <div id="actions"></div>
+  <span data-tauri-drag-region></span>
+  <button class="win" id="min" title="Minimize" aria-label="Minimize"><img src="/icons/minimize.svg" alt=""></button>
+  <button class="win" id="max" title="Maximize" aria-label="Maximize"><img src="/icons/maximize.svg" alt=""></button>
+  <button class="win" id="close" title="Close" aria-label="Close"><img src="/icons/close.svg" alt=""></button>
+</header>
+<nav id="rail"></nav>
+<aside>
+  <div class="view" id="v-files">
+    <div class="head"><h2>Explorer</h2><div class="tools" id="tree-tools"></div></div>
+    <button class="wide" id="open"><img src="/icons/folder-open.svg" alt="">Open folder</button>
+    <ul id="tree"></ul>
+  </div>
+  <div class="view" id="v-search" hidden>
+    <div class="head"><h2>Search</h2></div>
+    <div class="field"><input id="q" aria-label="Search in project" spellcheck="false"><button class="ico" id="q-case" title="Match case" aria-label="Match case" aria-pressed="false"><img src="/icons/case.svg" alt=""></button></div>
+    <p class="note" id="q-info"></p>
+    <ul id="results"></ul>
+  </div>
+  <div class="view" id="v-git" hidden>
+    <div class="head"><h2>Git</h2><div class="tools" id="git-tools"></div></div>
+    <p class="note" id="git-info"></p>
+    <div id="git-body"></div>
+  </div>
+  <div class="view" id="v-debug" hidden>
+    <div class="head"><h2>Debug</h2></div>
+    <div class="scroll">
+      <div id="dbg-actions"></div>
+      <p class="note">Click a line number or press F9 to set a breakpoint.</p>
+      <h2>Stack</h2><div id="dbg-stack"></div>
+      <h2>Variables</h2><div id="dbg-vars"></div>
+      <h2>Expressions</h2><div class="field"><input id="dbg-eval" aria-label="Evaluate, Enter" spellcheck="false"></div><div id="dbg-watch"></div>
+      <h2>Output</h2><pre id="dbg-out"></pre>
+    </div>
+  </div>
+  <div class="view" id="v-settings" hidden>
+    <div class="head"><h2>Settings</h2></div>
+    <div id="settings"></div>
+  </div>
+  <div class="view" id="v-chat" hidden>
+    <div class="head"><h2>Copilot</h2><div class="tools" id="chat-tools"></div></div>
+    <div id="chat-settings" hidden><div id="chat-account"></div></div>
+    <div id="chat-main">
+      <div id="chat-log"></div>
+      <p id="chat-context"></p>
+      <label class="attach">Attach file or selection<input type="checkbox" id="chat-attach" checked></label>
+      <textarea id="chat-input" aria-label="Ask Copilot. Enter to send"></textarea>
+      <div class="pair"><button class="wide" id="chat-send">Send</button><button class="wide" id="chat-stop" hidden>Stop</button></div>
+    </div>
+  </div>
+  <div class="view" id="v-pkg" hidden>
+    <div class="head"><h2>Packages and languages</h2><div class="tools" id="pkg-tools"></div></div>
+    <div class="field"><select id="pkg-kind" aria-label="Registry"><option value="npm">npm</option><option value="cargo">cargo</option><option value="pip">pip</option></select><input id="pkg-q" aria-label="Find a library" spellcheck="false"></div>
+    <div class="scroll"><div id="pkg-found"></div><div id="pkg-deps"></div><div id="pkg-tools-list"></div></div>
+  </div>
+  <div class="view" id="v-env" hidden>
+    <div class="head"><h2>Environment and sandbox</h2></div>
+    <div class="scroll" id="env-body"></div>
+  </div>
+  <div class="view" id="v-ext" hidden>
+    <div class="head"><h2>Extensions</h2><div class="tools" id="ext-tools"></div></div>
+    <div class="field"><input id="ext-q" aria-label="Search Open VSX" spellcheck="false"></div>
+    <select id="ext-cat" aria-label="Category"><option value="">All categories</option><option value="Themes">Themes</option><option value="Snippets">Snippets</option><option value="Programming Languages">Languages</option></select>
+    <p class="note">Free open-vsx.org catalog. Themes, highlighting and snippets work.</p>
+    <div class="scroll"><div id="ext-installed"></div><div id="ext-found"></div></div>
+  </div>
+</aside>
+<main>
+  <div id="tabs"></div>
+  <div id="empty"><div id="welcome" hidden><img src="/logo-mark.svg" alt=""><h1>Nocta IDE</h1><p>0.1.0</p></div></div>
+  <div id="panes"><div id="editor" hidden></div><div id="editor2" hidden></div></div>
+  <div id="viewer" hidden></div>
+</main>
+<section class="off"><div id="term-box"></div></section>
+<footer>
+  <span id="st-branch" hidden><img src="/icons/branch.svg" alt=""><b></b></span>
+  <span id="st-msg" role="status"></span>
+  <span class="gap"></span>
+  <button id="st-problems" title="Problems (Ctrl+Shift+M)"></button><span id="st-mem" title="IDE memory reported by the watchdog"></span><span id="st-copilot"></span><span id="st-pos"></span><span id="st-lang"></span><span id="st-eol"></span><span id="st-enc"></span><span>Nocta 0.1.0</span>
+  <span id="st-load" hidden><small></small><i><b></b></i></span>
+</footer>
+</div><script type="module" src="/src/main.ts"></script>

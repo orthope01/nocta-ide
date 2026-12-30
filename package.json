@@ -1,0 +1,4 @@
+{"name":"nocta-ide","private":true,"license":"MIT","version":"0.1.0","type":"module",
+"scripts":{"dev":"vite","build":"vite build","tauri":"tauri"},
+"dependencies":{"@tauri-apps/api":"^2","@tauri-apps/plugin-dialog":"^2","monaco-editor":"0.52.2","vscode-textmate":"^9.4.1","vscode-oniguruma":"^2.0.1","jsonc-parser":"^3.3.1","@xterm/xterm":"^5.5.0","@xterm/addon-fit":"^0.10.0"},
+"devDependencies":{"@tauri-apps/cli":"^2","typescript":"^5","vite":"^6"}}
